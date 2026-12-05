@@ -8,7 +8,7 @@ import jakarta.json.JsonObject;
 import ma.wisd.darijatranslator.error.LlmException;
 import ma.wisd.darijatranslator.error.LlmFailure;
 import ma.wisd.darijatranslator.gateway.LlmGateway;
-import ma.wisd.darijatranslator.model.TranslationResult;
+import ma.wisd.darijatranslator.dto.TranslationResult;
 
 import java.io.StringReader;
 

@@ -1,4 +1,4 @@
-package ma.wisd.darijatranslator.model;
+package ma.wisd.darijatranslator.dto;
 
 public class TranslationRequest {
 

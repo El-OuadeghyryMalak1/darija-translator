@@ -8,9 +8,9 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import ma.wisd.darijatranslator.model.ApiError;
-import ma.wisd.darijatranslator.model.TranslationRequest;
-import ma.wisd.darijatranslator.model.TranslationResult;
+import ma.wisd.darijatranslator.dto.ApiError;
+import ma.wisd.darijatranslator.dto.TranslationRequest;
+import ma.wisd.darijatranslator.dto.TranslationResult;
 import ma.wisd.darijatranslator.service.TranslationService;
 import ma.wisd.darijatranslator.config.TranslatorSettings;
 

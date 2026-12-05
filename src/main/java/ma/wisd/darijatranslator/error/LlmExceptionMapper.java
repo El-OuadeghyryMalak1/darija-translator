@@ -4,7 +4,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
-import ma.wisd.darijatranslator.model.ApiError;
+import ma.wisd.darijatranslator.dto.ApiError;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;

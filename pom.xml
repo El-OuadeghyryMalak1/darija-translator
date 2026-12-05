@@ -7,34 +7,23 @@
     <groupId>ma.wisd</groupId>
     <artifactId>darija-translator</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>darija-translator</name>
     <packaging>war</packaging>
+
+    <name>darija-translator</name>
+    <description>Jakarta REST service that translates text to Moroccan Darija with an LLM (Mini Project 2, Master WISD).</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <junit.version>6.1.3</junit.version>
     </properties>
 
     <dependencies>
+        <!-- Jakarta EE 11 APIs (REST, CDI, JSON, Security). WildFly provides the implementation. -->
         <dependency>
             <groupId>jakarta.platform</groupId>
             <artifactId>jakarta.jakartaee-api</artifactId>
             <version>11.0.0</version>
             <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 

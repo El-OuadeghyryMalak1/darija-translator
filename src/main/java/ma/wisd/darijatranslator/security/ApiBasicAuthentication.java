@@ -6,5 +6,5 @@ import jakarta.security.enterprise.authentication.mechanism.http.BasicAuthentica
 /** Turns on HTTP Basic authentication (Jakarta Security) for the whole application. */
 @BasicAuthenticationMechanismDefinition(realmName = "Darija Translator API")
 @ApplicationScoped
-public class SecurityConfiguration {
+public class ApiBasicAuthentication {
 }
