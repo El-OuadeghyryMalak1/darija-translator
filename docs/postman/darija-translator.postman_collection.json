@@ -1,0 +1,240 @@
+{
+  "info": {
+    "name": "Darija Translator API",
+    "description": "Tests of the Jakarta REST service. Set apiUser and apiPassword in the darija-local environment (never export real values).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{apiUser}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{apiPassword}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1 - Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('status is UP', () => pm.expect(pm.response.json().status).to.eql('UP'));",
+              "pm.test('Gemini key is configured', () => pm.expect(pm.response.json().geminiKeyConfigured).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/translator/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "translator",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2 - Translate (OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has a translation', () => pm.expect(body.translation).to.be.a('string').and.not.empty);",
+              "pm.test('has a transliteration', () => pm.expect(body.transliteration).to.be.a('string').and.not.empty);",
+              "pm.test('echoes the original text', () => pm.expect(body.originalText).to.eql('Hello, how are you?'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"Hello, how are you?\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/translator/translate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "translator",
+            "translate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 - Translate (empty text -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+              "pm.test('code is EMPTY_TEXT', () => pm.expect(pm.response.json().code).to.eql('EMPTY_TEXT'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"   \"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/translator/translate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "translator",
+            "translate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 - Translate (text too long -> 400)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('longText', 'a'.repeat(1001));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+              "pm.test('code is TEXT_TOO_LONG', () => pm.expect(pm.response.json().code).to.eql('TEXT_TOO_LONG'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"{{longText}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/translator/translate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "translator",
+            "translate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 - Translate (no credentials -> 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"Hello\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/translator/translate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "translator",
+            "translate"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    }
+  ]
+}
