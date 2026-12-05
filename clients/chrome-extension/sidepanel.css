@@ -1,0 +1,39 @@
+body {
+    font-family: system-ui, sans-serif;
+    padding: 12px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+textarea,
+input {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 6px 12px;
+}
+
+#message.error {
+    color: #b00020;
+}
+
+#translation {
+    font-size: 1.5rem;
+}
+
+#transliteration {
+    color: #555;
+}
+
+details {
+    margin-top: 20px;
+}

@@ -3,9 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <title>Darija Translator</title>
+    <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
 <h1>Darija Translator</h1>
-<p>Le panneau fonctionne.</p>
+
+<label for="source-text">Texte à traduire</label>
+<textarea id="source-text" rows="5" maxlength="1000"></textarea>
+<button id="translate-button" type="button">Traduire en darija</button>
+
+<p id="message" role="status"></p>
+
+<section id="result" hidden>
+    <p id="translation" lang="ar" dir="rtl"></p>
+    <p id="transliteration"></p>
+</section>
+
+<details id="settings">
+    <summary>Paramètres</summary>
+    <label for="api-url">Adresse de l'API</label>
+    <input id="api-url" type="url">
+    <label for="api-user">Utilisateur</label>
+    <input id="api-user" type="text" autocomplete="off">
+    <label for="api-password">Mot de passe</label>
+    <input id="api-password" type="password" autocomplete="off">
+    <button id="save-settings" type="button">Enregistrer</button>
+</details>
+
+<script src="sidepanel.js"></script>
+
 </body>
 </html>
