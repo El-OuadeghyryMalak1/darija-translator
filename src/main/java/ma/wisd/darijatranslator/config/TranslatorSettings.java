@@ -15,6 +15,14 @@ public class TranslatorSettings {
         return read("GEMINI_API_KEY");
     }
 
+    public String apiUsername() {
+        return read("API_USERNAME");
+    }
+
+    public String apiPassword() {
+        return read("API_PASSWORD");
+    }
+
     public String geminiModel() {
         String model = read("GEMINI_MODEL");
         return model != null ? model : DEFAULT_GEMINI_MODEL;
