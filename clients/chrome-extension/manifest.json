@@ -3,7 +3,7 @@
   "name": "Darija Translator",
   "version": "1.0",
   "description": "Translate selected text to Moroccan Darija.",
-  "permissions": ["sidePanel", "storage"],
+  "permissions": ["sidePanel", "storage", "contextMenus"],
   "host_permissions": ["http://localhost:8080/*"],
   "background": {
     "service_worker": "background.js"

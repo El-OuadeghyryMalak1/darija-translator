@@ -90,3 +90,19 @@ async function translateCurrentText() {
 
 translateButton.addEventListener('click', translateCurrentText);
 loadSettings();
+
+async function translatePendingSelection() {
+    const { pendingText } = await chrome.storage.session.get('pendingText');
+    if (!pendingText) return;
+    await chrome.storage.session.remove('pendingText');
+    sourceText.value = pendingText;
+    translateCurrentText();
+}
+
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'session' && changes.pendingText?.newValue) {
+        translatePendingSelection();
+    }
+});
+
+translatePendingSelection();
