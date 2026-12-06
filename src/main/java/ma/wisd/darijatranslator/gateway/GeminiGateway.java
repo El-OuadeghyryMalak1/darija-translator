@@ -4,7 +4,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.json.Json;
 import jakarta.json.JsonException;
-import jakarta.json.JsonObject;
+import jakarta.json.JsonString;
+import jakarta.json.JsonValue;
 import ma.wisd.darijatranslator.config.TranslatorSettings;
 import ma.wisd.darijatranslator.error.LlmException;
 import ma.wisd.darijatranslator.error.LlmFailure;
@@ -15,7 +16,6 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.net.http.HttpTimeoutException;
 import java.time.Duration;
 
 @ApplicationScoped
@@ -79,10 +79,8 @@ public class GeminiGateway implements LlmGateway {
     private HttpResponse<String> send(HttpRequest request) {
         try {
             return httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        } catch (HttpTimeoutException e) {
-            throw new LlmException(LlmFailure.TIMEOUT, "Gemini did not answer in time.", e);
-        } catch (IOException e) {
-            throw new LlmException(LlmFailure.UNAVAILABLE, "Gemini could not be reached.", e);
+        } catch (IOException e) { // includes the request timeout (HttpTimeoutException)
+            throw new LlmException(LlmFailure.UNAVAILABLE, "Gemini could not be reached or did not answer in time.", e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new LlmException(LlmFailure.UNAVAILABLE, "The call to Gemini was interrupted.", e);
@@ -105,12 +103,9 @@ public class GeminiGateway implements LlmGateway {
     // Gemini answer: candidates[0].content.parts[0].text
     private String extractText(String body) {
         try (var reader = Json.createReader(new StringReader(body))) {
-            JsonObject root = reader.readObject();
-            return root.getJsonArray("candidates").getJsonObject(0)
-                    .getJsonObject("content")
-                    .getJsonArray("parts").getJsonObject(0)
-                    .getString("text");
-        } catch (JsonException | ClassCastException | NullPointerException | IndexOutOfBoundsException e) {
+            JsonValue text = Json.createPointer("/candidates/0/content/parts/0/text").getValue(reader.readObject());
+            return ((JsonString) text).getString();
+        } catch (JsonException | ClassCastException e) { // missing path or not a string
             throw new LlmException(LlmFailure.BAD_RESPONSE, "Gemini returned an unexpected answer.", e);
         }
     }

@@ -6,10 +6,8 @@ const ERROR_MESSAGES = {
     400: 'Texte vide ou trop long.',
     401: 'Identifiants invalides.',
     429: 'Quota Gemini dépassé, réessaie dans une minute.',
-    502: 'Le service de traduction est indisponible, réessaie.',
-    503: 'Le service de traduction est indisponible, réessaie.',
-    504: 'Le service de traduction est indisponible, réessaie.',
 };
+const UNAVAILABLE = 'Le service de traduction est indisponible, réessaie.'; // any 5xx
 
 export async function translate(text) {
     const controller = new AbortController();
@@ -29,6 +27,9 @@ export async function translate(text) {
         throw new Error(UNREACHABLE);
     } finally {
         clearTimeout(timer);
+    }
+    if (response.status >= 500) {
+        throw new Error(UNAVAILABLE);
     }
     if (!response.ok) {
         throw new Error(ERROR_MESSAGES[response.status] ?? `Erreur inattendue (HTTP ${response.status}).`);

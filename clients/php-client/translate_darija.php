@@ -8,10 +8,8 @@ const ERROR_MESSAGES = [
     400 => 'Texte vide ou trop long.',
     401 => 'Identifiants invalides.',
     429 => 'Quota Gemini dépassé, réessaie dans une minute.',
-    502 => 'Le service de traduction est indisponible, réessaie.',
-    503 => 'Le service de traduction est indisponible, réessaie.',
-    504 => 'Le service de traduction est indisponible, réessaie.',
 ];
+const UNAVAILABLE = 'Le service de traduction est indisponible, réessaie.'; // any 5xx
 
 function fail(string $message): never
 {
@@ -42,6 +40,9 @@ function translate(string $text, string $user, string $password): array
         fail('Serveur injoignable : vérifie que WildFly tourne.');
     }
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    if ($status >= 500) {
+        fail(UNAVAILABLE);
+    }
     if ($status !== 200) {
         fail(ERROR_MESSAGES[$status] ?? "Erreur inattendue (HTTP $status).");
     }

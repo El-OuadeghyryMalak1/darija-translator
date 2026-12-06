@@ -13,10 +13,8 @@ ERROR_MESSAGES = {
     400: "Texte vide ou trop long.",
     401: "Identifiants invalides.",
     429: "Quota Gemini dépassé, réessaie dans une minute.",
-    502: "Le service de traduction est indisponible, réessaie.",
-    503: "Le service de traduction est indisponible, réessaie.",
-    504: "Le service de traduction est indisponible, réessaie.",
 }
+UNAVAILABLE = "Le service de traduction est indisponible, réessaie."  # any 5xx
 
 def translate(text, user, password):
     token = base64.b64encode(f"{user}:{password}".encode("utf-8")).decode("ascii")
@@ -39,6 +37,8 @@ def main():
     try:
         result = translate(" ".join(sys.argv[1:]), user, password)
     except urllib.error.HTTPError as error:
+        if error.code >= 500:
+            sys.exit(UNAVAILABLE)
         sys.exit(ERROR_MESSAGES.get(error.code, f"Erreur inattendue (HTTP {error.code})."))
     except (urllib.error.URLError, TimeoutError):
         sys.exit("Serveur injoignable : vérifie que WildFly tourne.")
