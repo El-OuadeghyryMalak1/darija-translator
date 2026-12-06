@@ -5,7 +5,7 @@ Mini Project 1 · Master WISD (FSDM Fès) · Pr. El Habib Nfaoui
 A Jakarta EE REST service that translates text into **Moroccan Arabic (Darija)** using the **Google Gemini** LLM, secured with **HTTP Basic authentication**, and consumed by four clients: a **Chrome extension** (side panel), a **PHP** client, a **Python** client and a **React Native** mobile app.
 
 <p align="center">
-  <img src="docs/screenshots/extension-selection.png" alt="Chrome extension: selected text translated in the side panel" width="720">
+  <img src="docs/overview.png" alt="Overview: four clients call the REST API, which uses Google Gemini" width="900">
 </p>
 
 Every translation returns the Darija text in Arabic script plus a Latin transliteration (the way Moroccans write Darija with digits such as 3, 7, 9).
@@ -205,6 +205,10 @@ The API is protected with **Jakarta Security** (built on Jakarta Authentication)
 All clients use the same contract and handle the same errors (empty or too long text, invalid credentials, Gemini quota, service unavailable, server unreachable). All user interfaces and messages are in English.
 
 ### Chrome extension (`clients/chrome-extension`)
+
+<p align="center">
+  <img src="docs/screenshots/extension-selection.png" alt="Chrome extension: selected text translated in the side panel" width="720">
+</p>
 
 To install it, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `clients/chrome-extension`. Then open the side panel (extension icon), expand **Connection settings** and enter the API URL (default `http://localhost:8080/darija-translator/api`), username and password.
 
