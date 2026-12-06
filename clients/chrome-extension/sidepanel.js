@@ -3,11 +3,11 @@ const TIMEOUT_MS = 40000;
 
 // Same wording in every client (Python, PHP, extension, mobile).
 const ERROR_MESSAGES = {
-    400: 'Texte vide ou trop long.',
-    401: 'Identifiants invalides.',
-    429: 'Quota Gemini dépassé, réessaie dans une minute.',
+    400: 'Empty or too long text.',
+    401: 'Invalid username or password.',
+    429: 'Gemini quota exceeded, try again in a minute.',
 };
-const UNAVAILABLE = 'Le service de traduction est indisponible, réessaie.'; // any 5xx
+const UNAVAILABLE = 'The translation service is unavailable, try again.'; // any 5xx
 
 const sourceText = document.getElementById('source-text');
 const translateButton = document.getElementById('translate-button');
@@ -33,13 +33,13 @@ saveButton.addEventListener('click', async () => {
         apiUser: apiUserInput.value.trim(),
         apiPassword: apiPasswordInput.value,
     });
-    showMessage('Paramètres enregistrés.');
+    showMessage('Settings saved.');
 });
 
 async function requestTranslation(text) {
     const settings = await chrome.storage.local.get(['apiUrl', 'apiUser', 'apiPassword']);
     if (!settings.apiUser || !settings.apiPassword) {
-        throw new Error('Renseigne ton utilisateur et ton mot de passe dans Paramètres.');
+        throw new Error('Enter your username and password in Connection settings.');
     }
 
     let response;
@@ -55,14 +55,14 @@ async function requestTranslation(text) {
             credentials: 'omit',
         });
     } catch {
-        throw new Error('Serveur injoignable : vérifie que WildFly tourne.');
+        throw new Error('Server unreachable: check that WildFly is running.');
     }
 
     if (response.status >= 500) {
         throw new Error(UNAVAILABLE);
     }
     if (!response.ok) {
-        throw new Error(ERROR_MESSAGES[response.status] ?? `Erreur inattendue (HTTP ${response.status}).`);
+        throw new Error(ERROR_MESSAGES[response.status] ?? `Unexpected error (HTTP ${response.status}).`);
     }
     return response.json();
 }
@@ -80,7 +80,7 @@ async function translateCurrentText() {
     lastText = sourceText.value.trim();
     translateButton.disabled = true;
     result.hidden = true;
-    showMessage('Traduction en cours…');
+    showMessage('Translating…');
     try {
         const data = await requestTranslation(lastText);
         if (requestId !== latestRequest) return; // a newer selection replaced this one
@@ -130,9 +130,8 @@ chrome.runtime.onMessage.addListener((request) => {
 // --- Voice: read the translation aloud, and translate what the user says ---
 const speakButton = document.getElementById('speak-button');
 const micButton = document.getElementById('mic-button');
-const speechLang = document.getElementById('speech-lang');
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const LISTENING = 'Je t\'écoute…';
+const LISTENING = 'Listening…';
 let recognition = null;
 
 speechSynthesis.getVoices(); // Chrome loads the voice list lazily: ask early so it is ready on click.
@@ -140,7 +139,7 @@ speechSynthesis.getVoices(); // Chrome loads the voice list lazily: ask early so
 function speakTranslation() {
     const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('ar'));
     if (!voice) {
-        showMessage('Aucune voix arabe sur cet ordinateur (Windows : Paramètres > Heure et langue > Voix).', true);
+        showMessage('No Arabic voice on this computer (Windows: Settings > Time & language > Speech).', true);
         return;
     }
     speechSynthesis.cancel();
@@ -156,7 +155,7 @@ function listen() {
         return;
     }
     recognition = new SpeechRecognition();
-    recognition.lang = speechLang.value;
+    recognition.lang = 'en-US';
     recognition.onresult = async (event) => {
         const spoken = event.results[0][0].transcript.trim();
         if (!spoken) return;
@@ -167,12 +166,12 @@ function listen() {
     recognition.onerror = (event) => {
         if (event.error === 'not-allowed') {
             // The side panel cannot show Chrome's microphone prompt: a small window can (asked only once).
-            showMessage('Autorise le micro dans la petite fenêtre, puis clique à nouveau sur « Parler ».', true);
+            showMessage('Allow the microphone in the small window, then click "Speak" again.', true);
             chrome.windows.create({ url: 'permission.html', type: 'popup', width: 460, height: 320 });
         } else if (event.error === 'no-speech') {
-            showMessage('Je n\'ai rien entendu, réessaie.', true);
+            showMessage('Nothing heard, try again.', true);
         } else if (event.error !== 'aborted') {
-            showMessage(`Reconnaissance vocale impossible (${event.error}).`, true);
+            showMessage(`Speech recognition failed (${event.error}).`, true);
         }
     };
     recognition.onend = () => {

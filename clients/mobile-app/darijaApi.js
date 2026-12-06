@@ -1,13 +1,13 @@
 import config from './config';
 
 const TIMEOUT_MS = 40000;
-const UNREACHABLE = 'Serveur injoignable : vérifie que WildFly tourne.';
+const UNREACHABLE = 'Server unreachable: check that WildFly is running.';
 const ERROR_MESSAGES = {
-    400: 'Texte vide ou trop long.',
-    401: 'Identifiants invalides.',
-    429: 'Quota Gemini dépassé, réessaie dans une minute.',
+    400: 'Empty or too long text.',
+    401: 'Invalid username or password.',
+    429: 'Gemini quota exceeded, try again in a minute.',
 };
-const UNAVAILABLE = 'Le service de traduction est indisponible, réessaie.'; // any 5xx
+const UNAVAILABLE = 'The translation service is unavailable, try again.'; // any 5xx
 
 export async function translate(text) {
     const controller = new AbortController();
@@ -32,7 +32,7 @@ export async function translate(text) {
         throw new Error(UNAVAILABLE);
     }
     if (!response.ok) {
-        throw new Error(ERROR_MESSAGES[response.status] ?? `Erreur inattendue (HTTP ${response.status}).`);
+        throw new Error(ERROR_MESSAGES[response.status] ?? `Unexpected error (HTTP ${response.status}).`);
     }
     return response.json();
 }

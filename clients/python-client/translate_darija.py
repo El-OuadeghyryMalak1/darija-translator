@@ -10,11 +10,11 @@ TIMEOUT_SECONDS = 40
 
 # Same wording in every client (Python, PHP, extension, mobile).
 ERROR_MESSAGES = {
-    400: "Texte vide ou trop long.",
-    401: "Identifiants invalides.",
-    429: "Quota Gemini dépassé, réessaie dans une minute.",
+    400: "Empty or too long text.",
+    401: "Invalid username or password.",
+    429: "Gemini quota exceeded, try again in a minute.",
 }
-UNAVAILABLE = "Le service de traduction est indisponible, réessaie."  # any 5xx
+UNAVAILABLE = "The translation service is unavailable, try again."  # any 5xx
 
 def translate(text, user, password):
     token = base64.b64encode(f"{user}:{password}".encode("utf-8")).decode("ascii")
@@ -29,19 +29,19 @@ def translate(text, user, password):
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit('Usage : python translate_darija.py "texte à traduire"')
+        sys.exit('Usage: python translate_darija.py "text to translate"')
     user = os.environ.get("DARIJA_API_USER")
     password = os.environ.get("DARIJA_API_PASSWORD")
     if not user or not password:
-        sys.exit("Définis DARIJA_API_USER et DARIJA_API_PASSWORD (variables d'environnement).")
+        sys.exit("Set the DARIJA_API_USER and DARIJA_API_PASSWORD environment variables.")
     try:
         result = translate(" ".join(sys.argv[1:]), user, password)
     except urllib.error.HTTPError as error:
         if error.code >= 500:
             sys.exit(UNAVAILABLE)
-        sys.exit(ERROR_MESSAGES.get(error.code, f"Erreur inattendue (HTTP {error.code})."))
+        sys.exit(ERROR_MESSAGES.get(error.code, f"Unexpected error (HTTP {error.code})."))
     except (urllib.error.URLError, TimeoutError):
-        sys.exit("Serveur injoignable : vérifie que WildFly tourne.")
+        sys.exit("Server unreachable: check that WildFly is running.")
     print(result["translation"])
     print(result["transliteration"])
 

@@ -3,7 +3,7 @@ chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
 chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
         id: 'translate-selection',
-        title: 'Traduire en darija',
+        title: 'Translate to Darija',
         contexts: ['selection'],
     });
 });

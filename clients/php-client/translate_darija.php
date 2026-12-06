@@ -5,11 +5,11 @@ const TIMEOUT_SECONDS = 40;
 
 // Same wording in every client (Python, PHP, extension, mobile).
 const ERROR_MESSAGES = [
-    400 => 'Texte vide ou trop long.',
-    401 => 'Identifiants invalides.',
-    429 => 'Quota Gemini dépassé, réessaie dans une minute.',
+    400 => 'Empty or too long text.',
+    401 => 'Invalid username or password.',
+    429 => 'Gemini quota exceeded, try again in a minute.',
 ];
-const UNAVAILABLE = 'Le service de traduction est indisponible, réessaie.'; // any 5xx
+const UNAVAILABLE = 'The translation service is unavailable, try again.'; // any 5xx
 
 function fail(string $message): never
 {
@@ -21,7 +21,7 @@ function translate(string $text, string $user, string $password): array
 {
     $payload = json_encode(['text' => $text]);
     if ($payload === false) {
-        fail('Texte illisible : utilise un terminal en UTF-8.');
+        fail('Unreadable text: use a UTF-8 terminal.');
     }
 
     $curl = curl_init((getenv('DARIJA_API_URL') ?: DEFAULT_BASE_URL) . '/translator/translate');
@@ -37,25 +37,25 @@ function translate(string $text, string $user, string $password): array
 
     $body = curl_exec($curl);
     if ($body === false) {
-        fail('Serveur injoignable : vérifie que WildFly tourne.');
+        fail('Server unreachable: check that WildFly is running.');
     }
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
     if ($status >= 500) {
         fail(UNAVAILABLE);
     }
     if ($status !== 200) {
-        fail(ERROR_MESSAGES[$status] ?? "Erreur inattendue (HTTP $status).");
+        fail(ERROR_MESSAGES[$status] ?? "Unexpected error (HTTP $status).");
     }
     return json_decode($body, true);
 }
 
 if ($argc < 2) {
-    fail('Usage : php translate_darija.php "texte à traduire"');
+    fail('Usage: php translate_darija.php "text to translate"');
 }
 $user = getenv('DARIJA_API_USER');
 $password = getenv('DARIJA_API_PASSWORD');
 if (!$user || !$password) {
-    fail("Définis DARIJA_API_USER et DARIJA_API_PASSWORD (variables d'environnement).");
+    fail("Set the DARIJA_API_USER and DARIJA_API_PASSWORD environment variables.");
 }
 
 $result = translate(implode(' ', array_slice($argv, 1)), $user, $password);

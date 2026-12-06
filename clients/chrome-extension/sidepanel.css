@@ -13,7 +13,7 @@
     --error: #be185d;
     --error-soft: #fdf2f8;
     --shadow: 0 12px 32px rgb(124 58 237 / 10%);
-    --radius: 22px;
+    --radius: 18px;
     color-scheme: light;
 }
 
@@ -45,7 +45,7 @@
 body {
     min-height: 100vh;
     margin: 0;
-    padding: 16px;
+    padding: 12px;
     background: var(--bg);
     color: var(--text);
     font: 14px/1.5 "Segoe UI", system-ui, Roboto, sans-serif;
@@ -54,7 +54,7 @@ body {
 main {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
 }
 
 .icon,
@@ -74,9 +74,9 @@ main {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 16px;
-    padding: 20px 18px;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
     overflow: hidden;
     border-radius: var(--radius);
     background: var(--gradient);
@@ -98,9 +98,9 @@ main {
 .logo {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
     background: #fff;
     box-shadow: 0 6px 14px rgb(0 0 0 / 12%);
     color: #7c3aed;
@@ -113,7 +113,7 @@ main {
 
 h1 {
     margin: 0;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 800;
     letter-spacing: -.01em;
 }
@@ -126,7 +126,7 @@ h1 {
 
 /* Cards */
 .card {
-    padding: 16px;
+    padding: 12px;
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow);
@@ -134,7 +134,7 @@ h1 {
 
 label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     color: var(--muted);
     font-size: 12.5px;
     font-weight: 600;
@@ -143,7 +143,7 @@ label {
 textarea,
 input {
     width: 100%;
-    padding: 12px 14px;
+    padding: 10px 12px;
     border: 1.5px solid transparent;
     border-radius: 16px;
     background: var(--field);
@@ -153,7 +153,7 @@ input {
 }
 
 textarea {
-    min-height: 120px;
+    min-height: 72px;
     resize: vertical;
 }
 
@@ -175,8 +175,8 @@ input:focus {
     justify-content: center;
     gap: 8px;
     width: 100%;
-    margin-top: 14px;
-    padding: 12px 16px;
+    margin-top: 10px;
+    padding: 10px 14px;
     border: 0;
     border-radius: 999px;
     font: inherit;
@@ -214,31 +214,34 @@ input:focus {
     filter: brightness(.97);
 }
 
-/* Voice controls */
-.voice-row {
+/* Voice controls: round icon buttons */
+.action-row {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     margin-top: 10px;
 }
 
-select {
-    flex: 1;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--field);
-    color: var(--text);
-    font: inherit;
-}
-
-.btn-inline {
-    width: auto;
+.action-row .btn {
     margin-top: 0;
-    padding: 9px 16px;
 }
 
-.result .btn-inline {
-    margin-top: 12px;
+.btn-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-top: 0;
+    padding: 0;
+}
+
+.btn-icon .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .btn.listening {
@@ -310,7 +313,7 @@ select {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 12px 14px;
+    padding: 10px 12px;
     border-radius: 16px;
     background: var(--error-soft);
     color: var(--error);
@@ -347,17 +350,17 @@ select {
 }
 
 #translation {
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", system-ui, sans-serif;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 1.7;
     text-align: right;
 }
 
 #transliteration {
-    margin: 12px 0 0;
-    padding: 10px 14px;
+    margin: 8px 0 0;
+    padding: 8px 12px;
     border-radius: 14px;
     background: var(--field);
     color: var(--accent);
@@ -391,7 +394,7 @@ details summary::-webkit-details-marker {
 
 details summary .icon {
     box-sizing: content-box;
-    padding: 8px;
+    padding: 6px;
     border-radius: 12px;
     background: var(--violet-soft);
     color: var(--violet);
@@ -413,7 +416,7 @@ details[open] summary::after {
 }
 
 details[open] summary {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 details input + label {
