@@ -8,13 +8,13 @@ import urllib.request
 BASE_URL = os.environ.get("DARIJA_API_URL", "http://localhost:8080/darija-translator/api")
 TIMEOUT_SECONDS = 40
 
-# Same wording in every client (Python, PHP, extension, mobile).
 ERROR_MESSAGES = {
-    400: "Empty or too long text.",
-    401: "Invalid username or password.",
-    429: "Gemini quota exceeded, try again in a minute.",
+    400: "The text is empty or longer than 1000 characters.",
+    401: "Wrong username or password.",
+    429: "Too many requests to Gemini, wait a minute and retry.",
 }
-UNAVAILABLE = "The translation service is unavailable, try again."  # any 5xx
+UNAVAILABLE = "Translation service unavailable, please retry later."
+
 
 def translate(text, user, password):
     token = base64.b64encode(f"{user}:{password}".encode("utf-8")).decode("ascii")
@@ -26,6 +26,7 @@ def translate(text, user, password):
     )
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
         return json.load(response)
+
 
 def main():
     if len(sys.argv) < 2:

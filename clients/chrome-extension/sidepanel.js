@@ -1,20 +1,19 @@
 const DEFAULT_API_URL = 'http://localhost:8080/darija-translator/api';
 const TIMEOUT_MS = 40000;
 
-// Same wording in every client (Python, PHP, extension, mobile).
 const ERROR_MESSAGES = {
     400: 'Empty or too long text.',
     401: 'Invalid username or password.',
     429: 'Gemini quota exceeded, try again in a minute.',
 };
-const UNAVAILABLE = 'The translation service is unavailable, try again.'; // any 5xx
+const UNAVAILABLE = 'The translation service is unavailable, try again.';
 
 const sourceText = document.getElementById('source-text');
 const translateButton = document.getElementById('translate-button');
 const message = document.getElementById('message');
 const result = document.getElementById('result');
-const translation = document.getElementById('translation');
-const transliteration = document.getElementById('transliteration');
+const translationEl = document.getElementById('translation');
+const transliterationEl = document.getElementById('transliteration');
 const apiUrlInput = document.getElementById('api-url');
 const apiUserInput = document.getElementById('api-user');
 const apiPasswordInput = document.getElementById('api-password');
@@ -73,7 +72,7 @@ function showMessage(text, isError = false) {
 }
 
 let latestRequest = 0;
-let lastText = ''; // text of the latest request, to skip duplicate selections
+let lastText = '';
 
 async function translateCurrentText() {
     const requestId = ++latestRequest;
@@ -83,21 +82,20 @@ async function translateCurrentText() {
     showMessage('Translating…');
     try {
         const data = await requestTranslation(lastText);
-        if (requestId !== latestRequest) return; // a newer selection replaced this one
-        translation.textContent = data.translation;
-        transliteration.textContent = data.transliteration;
+        if (requestId !== latestRequest) return;
+        translationEl.textContent = data.translation;
+        transliterationEl.textContent = data.transliteration;
         result.hidden = false;
         showMessage('');
     } catch (error) {
         if (requestId !== latestRequest) return;
-        lastText = ''; // so selecting the same text again retries
+        lastText = '';
         showMessage(error.message, true);
     } finally {
         if (requestId === latestRequest) translateButton.disabled = false;
     }
 }
 
-// Same text as the last one (re-selected, or right-click after the automatic translation): no new Gemini call.
 function translateSelection(text) {
     if (text === lastText) return;
     sourceText.value = text;
@@ -127,14 +125,13 @@ chrome.runtime.onMessage.addListener((request) => {
     if (request.type === 'selection') translateSelection(request.text);
 });
 
-// --- Voice: read the translation aloud, and translate what the user says ---
 const speakButton = document.getElementById('speak-button');
 const micButton = document.getElementById('mic-button');
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const LISTENING = 'Listening…';
 let recognition = null;
 
-speechSynthesis.getVoices(); // Chrome loads the voice list lazily: ask early so it is ready on click.
+speechSynthesis.getVoices();
 
 function speakTranslation() {
     const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('ar'));
@@ -143,13 +140,13 @@ function speakTranslation() {
         return;
     }
     speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(translation.textContent);
+    const utterance = new SpeechSynthesisUtterance(translationEl.textContent);
     utterance.voice = voice;
     utterance.lang = voice.lang;
     speechSynthesis.speak(utterance);
 }
 
-function listen() {
+function toggleListening() {
     if (recognition) {
         recognition.stop(); // second click: stop listening
         return;
@@ -161,11 +158,10 @@ function listen() {
         if (!spoken) return;
         sourceText.value = spoken;
         await translateCurrentText();
-        if (!result.hidden && lastText === spoken) speakTranslation(); // voice-to-voice
+        if (!result.hidden && lastText === spoken) speakTranslation();
     };
     recognition.onerror = (event) => {
         if (event.error === 'not-allowed') {
-            // The side panel cannot show Chrome's microphone prompt: a small window can (asked only once).
             showMessage('Allow the microphone in the small window, then click "Speak" again.', true);
             chrome.windows.create({ url: 'permission.html', type: 'popup', width: 460, height: 320 });
         } else if (event.error === 'no-speech') {
@@ -185,5 +181,5 @@ function listen() {
 }
 
 speakButton.addEventListener('click', speakTranslation);
-micButton.addEventListener('click', listen);
+micButton.addEventListener('click', toggleListening);
 micButton.hidden = !SpeechRecognition;

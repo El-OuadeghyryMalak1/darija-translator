@@ -9,7 +9,6 @@ function sendSelection() {
     chrome.runtime.sendMessage({ type: 'selection', text }).catch(() => {});
 }
 
-// Wait for the end of the selection (mouse released, Shift+arrows done) before sending.
 function onSelectionEnd() {
     clearTimeout(selectionTimer);
     selectionTimer = setTimeout(sendSelection, SELECTION_DELAY_MS);

@@ -100,7 +100,6 @@ public class GeminiGateway implements LlmGateway {
         throw new LlmException(LlmFailure.BAD_RESPONSE, "Gemini rejected the request (HTTP " + status + ").");
     }
 
-    // Gemini answer: candidates[0].content.parts[0].text
     private String extractText(String body) {
         try (var reader = Json.createReader(new StringReader(body))) {
             JsonValue text = Json.createPointer("/candidates/0/content/parts/0/text").getValue(reader.readObject());

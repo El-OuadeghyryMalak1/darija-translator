@@ -28,7 +28,6 @@ public class TranslatorSettings {
         return model != null ? model : DEFAULT_GEMINI_MODEL;
     }
 
-    // A JVM option (-DNAME=value) wins over an environment variable.
     private String read(String name) {
         String value = System.getProperty(name);
         if (value == null || value.isBlank()) {

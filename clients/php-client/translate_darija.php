@@ -3,13 +3,12 @@
 const DEFAULT_BASE_URL = 'http://localhost:8080/darija-translator/api';
 const TIMEOUT_SECONDS = 40;
 
-// Same wording in every client (Python, PHP, extension, mobile).
 const ERROR_MESSAGES = [
-    400 => 'Empty or too long text.',
-    401 => 'Invalid username or password.',
-    429 => 'Gemini quota exceeded, try again in a minute.',
+    400 => 'Text is empty or too long (1000 characters max).',
+    401 => 'Authentication failed: check your username and password.',
+    429 => 'Gemini quota reached, retry in about a minute.',
 ];
-const UNAVAILABLE = 'The translation service is unavailable, try again.'; // any 5xx
+const UNAVAILABLE = 'The server cannot translate right now, try again later.';
 
 function fail(string $message): never
 {

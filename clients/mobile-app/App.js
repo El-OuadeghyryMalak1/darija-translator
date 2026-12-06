@@ -10,7 +10,6 @@ import { translate } from './darijaApi';
 
 const MAX_LENGTH = 1000;
 
-// Same palette as the Chrome extension side panel (sidepanel.css).
 const colors = {
   violet: '#7c3aed',
   violetPressed: '#6d28d9',
@@ -25,7 +24,7 @@ const colors = {
   errorSoft: '#fdf2f8',
 };
 
-// Space for the phone status bar (no extra library needed).
+// Space for the phone status bar.
 const TOP_SPACE = Platform.OS === 'android' ? (RNStatusBar.currentHeight ?? 24) + 12 : 54;
 
 export default function App() {
@@ -40,14 +39,13 @@ export default function App() {
     setResult(null);
     try {
       setResult(await translate(text));
-    } catch (e) {
-      setError(e.message);
+    } catch (err) {
+      setError(err.message);
     } finally {
       setLoading(false);
     }
   }
 
-  // Read aloud with the phone's text-to-speech engine (Arabic voice).
   function speak() {
     Speech.stop();
     Speech.speak(result.translation, {
@@ -135,7 +133,6 @@ const shadow = {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  // maxWidth keeps the layout readable on tablets.
   container: {
     width: '100%', maxWidth: 560, alignSelf: 'center',
     paddingHorizontal: 16, paddingTop: TOP_SPACE, paddingBottom: 24, gap: 12,

@@ -1,4 +1,4 @@
-# Darija Translator — LLM-powered RESTful Web Service
+# Darija Translator: LLM-powered RESTful Web Service
 
 Mini Project 1 · Master WISD (FSDM Fès) · Pr. El Habib Nfaoui
 
@@ -172,7 +172,7 @@ Errors are returned as JSON `{"code": "...", "message": "..."}`, except `401`, w
 |---|---|---|
 | 400 | `EMPTY_TEXT` | Missing or blank `text` |
 | 400 | `TEXT_TOO_LONG` | More than 1000 characters |
-| 401 | — | Missing or wrong credentials |
+| 401 | (none) | Missing or wrong credentials |
 | 429 | `QUOTA_EXCEEDED` | Gemini free-tier quota reached |
 | 502 | `LLM_BAD_RESPONSE` | Gemini rejected the request or returned an unexpected answer |
 | 503 | `LLM_NOT_CONFIGURED` | `GEMINI_API_KEY` is not set |
@@ -206,17 +206,15 @@ All clients use the same contract and handle the same errors (empty or too long 
 
 ### Chrome extension (`clients/chrome-extension`)
 
-**Install:** open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `clients/chrome-extension`.
+To install it, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `clients/chrome-extension`. Then open the side panel (extension icon), expand **Connection settings** and enter the API URL (default `http://localhost:8080/darija-translator/api`), username and password.
 
-**Configure:** open the side panel (extension icon), expand **Connection settings** and enter the API URL (default `http://localhost:8080/darija-translator/api`), username and password.
+A text can be translated in several ways:
 
-**Use:**
-
-- **Automatic translation:** with the side panel open, select text on any web page; it is copied into the panel and translated automatically (no right-click needed). The same text is not translated twice.
-- **Context menu:** select text, right-click, **Translate to Darija**; the side panel opens with the text pasted and translated.
-- **Manual:** type a text in the panel and click **Translate to Darija**.
+- With the side panel open, select text on any web page: it is copied into the panel and translated automatically, without a right-click. The same text is not translated twice.
+- Select text, right-click and choose **Translate to Darija**; the side panel opens with the text pasted and translated.
+- Type a text in the panel and click **Translate to Darija**.
 - **Voice translation:** click the **microphone** button and speak in English; the text is recognized, translated and read aloud. The first time, a small window asks for microphone access and closes itself once access is allowed.
-- **Read aloud:** click the **speaker** button next to the translation.
+- The **speaker** button next to the translation reads it aloud.
 
 Files: `manifest.json`, `background.js` (context menu, side panel), `content.js` (selection detection), `sidepanel.html/.css/.js` (interface and API calls), `permission.html/.js` (microphone access).
 
@@ -275,9 +273,9 @@ The diagrams are written in PlantUML and exported to PNG (`java -jar plantuml.ja
 
 - **"Secure using Jakarta Authentication":** implemented with Jakarta Security's HTTP Basic mechanism and a custom `IdentityStore`. Jakarta Security is built on the Jakarta Authentication SPI, and it needs no server-specific configuration in WildFly.
 - **LLM access through an interface (`LlmGateway`):** the service does not depend on Gemini directly, so another provider (for example a local model) could be added as a new implementation.
-- **React Native:** built with Expo, which allows running the app on a real phone without Android Studio or Xcode. It was tested on Android; Expo Go on iPhone requires signing in to an Expo account.
+- The React Native app is built with Expo, which allows running it on a real phone without Android Studio or Xcode. It was tested on Android; Expo Go on iPhone requires signing in to an Expo account.
 - **Optional features implemented:** read aloud (Chrome extension and mobile app) and voice translation with speech recognition (Chrome extension). Not implemented: local LLM and embedded container.
-- **Credentials:** the API account and the Gemini key are never stored in the code; they come from environment variables (server, PHP, Python), Chrome storage (extension) or a Git-ignored `config.js` (mobile).
+- The API account and the Gemini key are never stored in the code. They come from environment variables (server, PHP, Python), Chrome storage (extension) or a Git-ignored `config.js` (mobile).
 
 ---
 
@@ -285,20 +283,20 @@ The diagrams are written in PlantUML and exported to PNG (`java -jar plantuml.ja
 
 - **Basic authentication over HTTP:** credentials are only Base64-encoded, not encrypted. Acceptable for a local or private network; HTTPS would be needed in production.
 - **Credentials stored in clear** in the extension (`chrome.storage.local`) and in the mobile `config.js`.
-- **Gemini free tier:** a few requests per minute; quickly repeated translations can return `429`.
-- **Side panel:** Chrome does not allow an extension to open its side panel without a user action, so it must be opened once (icon or right-click) before automatic translation works.
+- The Gemini free tier allows only a few requests per minute, so quickly repeated translations can return `429`.
+- Chrome does not allow an extension to open its side panel without a user action, so the panel must be opened once (icon or right-click) before automatic translation works.
 - **Read aloud** needs an Arabic voice: in Chrome on Windows, the Arabic voices installed in the system settings may not be listed; on Android, the phone's text-to-speech engine is used. There is no Darija-specific voice.
 - **Voice recognition** uses Chrome's online speech service (Google) and needs microphone access.
-- **Mobile:** the phone and the PC must be on the same Wi-Fi, and the PC's IP address in `config.js` must be updated if it changes.
+- On mobile, the phone and the PC must be on the same Wi-Fi, and the PC's IP address in `config.js` must be updated if it changes.
 
 ---
 
 ## Demo video
 
-5-minute demo (code walkthrough and live demonstration): **[Google Drive link — to be added]**
+5-minute demo (code walkthrough and live demonstration): **[Google Drive link, to be added]**
 
 ---
 
 ## Author
 
-Malak El-Ouadeghyry — Master WISD (Web Intelligence et Science des Données), Faculté des Sciences Dhar El Mahraz, Fès.
+Malak El-Ouadeghyry, Master WISD (Web Intelligence et Science des Données), Faculté des Sciences Dhar El Mahraz, Fès.

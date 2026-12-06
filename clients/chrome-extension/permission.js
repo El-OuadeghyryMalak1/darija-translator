@@ -1,4 +1,3 @@
-// Opened in a small window by the side panel: only a normal window can show Chrome's microphone prompt.
 const message = document.getElementById('message');
 
 async function askMicrophone() {

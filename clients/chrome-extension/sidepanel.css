@@ -1,4 +1,3 @@
-/* Soft lavender / violet theme. */
 :root {
     --violet: #7c3aed;
     --violet-light: #a78bfa;
@@ -266,7 +265,6 @@ input:focus {
     font-size: 18px;
 }
 
-/* The translate button is only disabled while a translation is running. */
 .btn:disabled {
     cursor: progress;
     opacity: .8;
