@@ -1,0 +1,39 @@
+@startuml sequence-diagram
+!theme plain
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+autonumber
+
+title Darija Translator - translating a text
+
+actor User
+participant "Client\n(extension, PHP,\nPython, mobile)" as Client
+box "WildFly"
+  participant "Security\n(Basic)" as Security
+  participant TranslatorResource
+  participant TranslationService
+  participant GeminiGateway
+end box
+participant "Gemini API" as Gemini
+
+User -> Client : selects or types a text
+Client -> Security : POST /api/translator/translate\n(Basic auth, {"text": "..."})
+Security -> TranslatorResource : translate(request)
+TranslatorResource -> TranslationService : translate(text)
+TranslationService -> GeminiGateway : generate(instruction, text)
+GeminiGateway -> Gemini : generateContent (HTTPS)
+Gemini --> GeminiGateway : translation + transliteration
+GeminiGateway --> TranslationService : answer
+TranslationService --> TranslatorResource : TranslationResult
+TranslatorResource --> Client : 200 OK (JSON)
+Client --> User : shows the Darija translation
+
+note over Security, Gemini
+  <b>Possible errors</b>
+  401: wrong or missing credentials
+  400: empty or too long text
+  429 / 503: Gemini quota reached or unavailable
+end note
+@enduml

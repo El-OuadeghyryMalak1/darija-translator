@@ -1,0 +1,42 @@
+@startuml deployment-diagram
+!theme plain
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+left to right direction
+
+title Darija Translator - deployment
+
+node "Windows PC" <<device>> as pc {
+  node "Google Chrome" <<execution environment>> as chrome {
+    artifact "Chrome extension\n(Manifest V3)" as ext
+  }
+  node "Python 3" <<execution environment>> as python {
+    artifact "translate_darija.py" as pyclient
+  }
+  node "PHP 8" <<execution environment>> as php {
+    artifact "translate_darija.php" as phpclient
+  }
+  node "WildFly 42 / JDK 21" <<execution environment>> as wildfly {
+    artifact "darija-translator.war" as war
+  }
+}
+
+node "Android phone" <<device>> as phone {
+  node "Expo Go" <<execution environment>> as expo {
+    artifact "React Native app" as app
+  }
+}
+
+cloud "Google" as google {
+  node "Gemini API" as gemini
+  node "Speech recognition" as speech
+}
+
+ext --> war : HTTP + Basic\n(localhost:8080)
+pyclient --> war : HTTP + Basic
+phpclient --> war : HTTP + Basic
+app --> war : HTTP + Basic\n(Wi-Fi)
+war --> gemini : HTTPS
+ext ..> speech : voice
+@enduml

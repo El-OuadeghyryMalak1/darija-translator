@@ -1,0 +1,114 @@
+@startuml class-diagram
+!theme plain
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide empty members
+hide circle
+
+title Darija Translator - REST service classes
+
+package resource {
+  class DarijaTranslatorApi
+  class TranslatorResource {
+    - translationService : TranslationService
+    - settings : TranslatorSettings
+    + health() : String
+    + translate(request : TranslationRequest) : Response
+  }
+}
+note top of TranslatorResource : POST /api/translator/translate
+
+package service {
+  class TranslationService {
+    - llmGateway : LlmGateway
+    + translate(text : String) : TranslationResult
+  }
+  class DarijaPrompt {
+    ~ {static} INSTRUCTION : String
+  }
+}
+
+package gateway {
+  interface LlmGateway {
+    + generate(instruction : String, userText : String) : String
+    + modelName() : String
+  }
+  class GeminiGateway {
+    - settings : TranslatorSettings
+    - httpClient : HttpClient
+    + generate(instruction : String, userText : String) : String
+    + modelName() : String
+  }
+}
+
+package security {
+  class ApiBasicAuthentication
+  class ApiUserStore {
+    - settings : TranslatorSettings
+    + validate(credential : UsernamePasswordCredential) : CredentialValidationResult
+  }
+  interface IdentityStore
+}
+
+package error {
+  enum LlmFailure {
+    NOT_CONFIGURED
+    QUOTA_EXCEEDED
+    UNAVAILABLE
+    BAD_RESPONSE
+  }
+  class LlmException {
+    - failure : LlmFailure
+    + getFailure() : LlmFailure
+  }
+  class LlmExceptionMapper {
+    + toResponse(exception : LlmException) : Response
+  }
+}
+
+package dto {
+  class TranslationRequest {
+    - text : String
+  }
+  class TranslationResult {
+    - originalText : String
+    - translation : String
+    - transliteration : String
+    - model : String
+  }
+  class ApiError {
+    - code : String
+    - message : String
+  }
+}
+
+package config {
+  class TranslatorSettings {
+    + geminiApiKey() : String
+    + geminiModel() : String
+    + apiUsername() : String
+    + apiPassword() : String
+  }
+}
+
+DarijaTranslatorApi ..> TranslatorResource
+TranslatorResource --> TranslationService
+TranslatorResource ..> TranslationRequest
+TranslatorResource ..> ApiError
+TranslationService --> LlmGateway
+TranslationService ..> DarijaPrompt
+TranslationService ..> TranslationResult : creates
+GeminiGateway ..|> LlmGateway
+GeminiGateway --> TranslatorSettings
+GeminiGateway ..> LlmException : throws
+LlmException --> LlmFailure
+LlmExceptionMapper ..> LlmException
+LlmExceptionMapper ..> ApiError
+ApiUserStore ..|> IdentityStore
+ApiUserStore --> TranslatorSettings
+ApiBasicAuthentication ..> ApiUserStore
+TranslatorResource --> TranslatorSettings
+@enduml
