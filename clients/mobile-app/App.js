@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
+import * as Speech from 'expo-speech';
 import { translate } from './darijaApi';
 
 const MAX_LENGTH = 1000;
@@ -46,6 +47,15 @@ export default function App() {
     }
   }
 
+  // Read aloud with the phone's text-to-speech engine (Arabic voice).
+  function speak() {
+    Speech.stop();
+    Speech.speak(result.translation, {
+      language: 'ar',
+      onError: () => setError('Read aloud is not available on this phone.'),
+    });
+  }
+
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
@@ -56,19 +66,19 @@ export default function App() {
           </View>
           <View>
             <Text style={styles.title}>Darija Translator</Text>
-            <Text style={styles.subtitle}>Traduction en darija marocaine</Text>
+            <Text style={styles.subtitle}>Translate any text into Moroccan Darija</Text>
           </View>
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.label}>Texte à traduire</Text>
+          <Text style={styles.label}>Text to translate</Text>
           <TextInput
             style={styles.input}
             multiline
             maxLength={MAX_LENGTH}
             value={text}
             onChangeText={setText}
-            placeholder="Écris ton texte ici…"
+            placeholder="Type your text here…"
             placeholderTextColor={colors.muted}
             textAlignVertical="top"
           />
@@ -83,7 +93,7 @@ export default function App() {
             {loading
               ? <ActivityIndicator color="#fff" size="small" />
               : <Ionicons name="swap-horizontal" size={18} color="#fff" />}
-            <Text style={styles.buttonText}>{loading ? 'Traduction en cours…' : 'Traduire en darija'}</Text>
+            <Text style={styles.buttonText}>{loading ? 'Translating…' : 'Translate to Darija'}</Text>
           </Pressable>
         </View>
 
@@ -96,7 +106,17 @@ export default function App() {
 
         {result && (
           <View style={styles.card}>
-            <Text style={styles.tag}>Darija</Text>
+            <View style={styles.resultHead}>
+              <Text style={styles.tag}>Darija</Text>
+              <Pressable
+                onPress={speak}
+                accessibilityRole="button"
+                accessibilityLabel="Listen"
+                style={({ pressed }) => [styles.iconButton, pressed && styles.iconPressed]}
+              >
+                <Ionicons name="volume-high" size={20} color={colors.violet} />
+              </Pressable>
+            </View>
             <Text style={styles.translation}>{result.translation}</Text>
             {result.transliteration !== '' && (
               <Text style={styles.transliteration}>{result.transliteration}</Text>
@@ -164,4 +184,10 @@ const styles = StyleSheet.create({
     marginTop: 10, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, overflow: 'hidden',
     backgroundColor: colors.field, color: colors.accent, fontSize: 14, fontWeight: '600',
   },
+  resultHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  iconButton: {
+    width: 40, height: 40, borderRadius: 20, backgroundColor: colors.violetSoft,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  iconPressed: { opacity: 0.7 },
 });
