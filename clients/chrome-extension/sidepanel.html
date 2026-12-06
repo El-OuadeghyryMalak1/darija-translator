@@ -2,35 +2,70 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Darija Translator</title>
     <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
-<h1>Darija Translator</h1>
+<header class="app-header">
+    <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </span>
+    <div>
+        <h1>Darija Translator</h1>
+        <p class="subtitle">Traduction en darija marocaine</p>
+    </div>
+</header>
 
-<label for="source-text">Texte à traduire</label>
-<textarea id="source-text" rows="5" maxlength="1000"></textarea>
-<button id="translate-button" type="button">Traduire en darija</button>
+<main>
+    <section class="card">
+        <label for="source-text" class="card-label">Texte à traduire</label>
+        <textarea id="source-text" rows="5" maxlength="1000"
+                  placeholder="Écris un texte, ou sélectionne-le sur la page…"></textarea>
+        <div class="voice-row">
+            <select id="speech-lang" aria-label="Langue parlée">
+                <option value="en-US">Anglais</option>
+                <option value="fr-FR">Français</option>
+            </select>
+            <button id="mic-button" class="btn btn-secondary btn-inline" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+                <span>Parler</span>
+            </button>
+        </div>
+        <button id="translate-button" class="btn btn-primary" type="button">
+            <span class="spinner" aria-hidden="true"></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg>
+            <span>Traduire en darija</span>
+        </button>
+    </section>
 
-<p id="message" role="status"></p>
+    <p id="message" role="status" aria-live="polite"></p>
 
-<section id="result" hidden>
-    <p id="translation" lang="ar" dir="rtl"></p>
-    <p id="transliteration"></p>
-</section>
+    <section id="result" class="card result" hidden>
+        <span class="tag">Darija</span>
+        <p id="translation" lang="ar" dir="rtl"></p>
+        <p id="transliteration"></p>
+        <button id="speak-button" class="btn btn-secondary btn-inline" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            <span>Écouter</span>
+        </button>
+    </section>
 
-<details id="settings">
-    <summary>Paramètres</summary>
-    <label for="api-url">Adresse de l'API</label>
-    <input id="api-url" type="url">
-    <label for="api-user">Utilisateur</label>
-    <input id="api-user" type="text" autocomplete="off">
-    <label for="api-password">Mot de passe</label>
-    <input id="api-password" type="password" autocomplete="off">
-    <button id="save-settings" type="button">Enregistrer</button>
-</details>
+    <details id="settings" class="card">
+        <summary>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>
+            <span>Paramètres de connexion</span>
+        </summary>
+        <label for="api-url">Adresse de l'API</label>
+        <input id="api-url" type="url">
+        <label for="api-user">Utilisateur</label>
+        <input id="api-user" type="text" autocomplete="off">
+        <label for="api-password">Mot de passe</label>
+        <input id="api-password" type="password" autocomplete="off">
+        <button id="save-settings" class="btn btn-secondary" type="button">Enregistrer</button>
+    </details>
+</main>
 
 <script src="sidepanel.js"></script>
-
 </body>
 </html>
