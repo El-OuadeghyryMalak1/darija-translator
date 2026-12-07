@@ -10,6 +10,10 @@ A Jakarta EE REST service that translates text into **Moroccan Arabic (Darija)**
 
 Every translation returns the Darija text in Arabic script plus a Latin transliteration (the way Moroccans write Darija with digits such as 3, 7, 9).
 
+## Demo video
+
+watch the demo here (code walkthrough and live demonstration): **[Watch the demo](https://drive.google.com/file/d/1W9SmDSUNZx8Lw18_zfgK1Lr9PXEXs8VV/view?usp=sharing)**
+
 ---
 
 ## Contents
@@ -24,7 +28,6 @@ Every translation returns the Darija text in Arabic script plus a Latin translit
 8. [UML diagrams](#uml-diagrams)
 9. [Design choices and interpretations of the assignment](#design-choices-and-interpretations-of-the-assignment)
 10. [Known limitations](#known-limitations)
-11. [Demo video](#demo-video)
 
 ---
 
@@ -292,12 +295,6 @@ The diagrams are written in PlantUML and exported to PNG (`java -jar plantuml.ja
 - **Read aloud** needs an Arabic voice: in Chrome on Windows, the Arabic voices installed in the system settings may not be listed; on Android, the phone's text-to-speech engine is used. There is no Darija-specific voice.
 - **Voice recognition** uses Chrome's online speech service (Google) and needs microphone access.
 - On mobile, the phone and the PC must be on the same Wi-Fi, and the PC's IP address in `config.js` must be updated if it changes.
-
----
-
-## Demo video
-
-5-minute demo (code walkthrough and live demonstration): **[Google Drive link, to be added]**
 
 ---
 
